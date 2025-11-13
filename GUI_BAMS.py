@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext
 from datetime import datetime
 
-# Your existing Transaction, BankAccount, and Bank classes remain exactly the same
 class Transaction:
     def __init__(self, transaction_type, amount, balance_after):
         self.type = transaction_type
@@ -110,7 +109,7 @@ class Bank:
             return True, history
         return False, "Authentication failed. Check account number and PIN."
 
-# Tkinter GUI Application
+# GUI
 class BankGUI:
     def __init__(self):
         self.bank = Bank()
@@ -254,13 +253,13 @@ class BankGUI:
         """Main operations screen after login"""
         self.clear_screen()
         
-        # Welcome header
+        # Welcome 
         welcome_text = f"Welcome, {self.current_account.account_holder}!"
         ttk.Label(self.root, text=welcome_text, style='Header.TLabel').pack(pady=20)
         
         ttk.Label(self.root, text=f"Account: {self.current_account.account_number}").pack()
         
-        # Operations buttons
+        # buttons
         button_frame = ttk.Frame(self.root)
         button_frame.pack(pady=30)
         
@@ -403,7 +402,7 @@ class BankGUI:
             pin = pin_entry.get()
             success, message = self.bank.show_history(self.current_account.account_number, pin)
             if success:
-                # Create scrollable text area for history
+                
                 history_window = tk.Toplevel(self.root)
                 history_window.title("Transaction History")
                 history_window.geometry("700x400")
@@ -435,4 +434,5 @@ class BankGUI:
 # Run the application
 if __name__ == "__main__":
     app = BankGUI()
+
     app.run()
